@@ -16,7 +16,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
-@RequestMapping(path = ApplicationConstants.API_PREFIX + "/admin/users",
+@RequestMapping(path = "/admin/users",
         version = ApplicationConstants.DEFAULT_API_VERSION)
 public class AdminUserController {
 

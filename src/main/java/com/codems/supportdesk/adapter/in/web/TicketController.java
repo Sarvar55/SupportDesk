@@ -24,7 +24,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
-@RequestMapping(path = ApplicationConstants.API_PREFIX + "/tickets", version = ApplicationConstants.DEFAULT_API_VERSION)
+@RequestMapping(path = "/tickets", version = ApplicationConstants.DEFAULT_API_VERSION)
 public class TicketController {
 
     private final TicketUseCase tickets;

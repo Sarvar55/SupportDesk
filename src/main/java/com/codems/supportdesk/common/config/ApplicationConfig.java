@@ -5,6 +5,7 @@ import com.codems.supportdesk.application.port.in.SlaEscalationUseCase;
 import com.codems.supportdesk.application.port.in.TicketUseCase;
 import com.codems.supportdesk.application.port.in.UserManagementUseCase;
 import com.codems.supportdesk.application.port.out.AssignmentStrategyPort;
+import com.codems.supportdesk.application.port.out.AuthenticationPort;
 import com.codems.supportdesk.application.port.out.CommentRepositoryPort;
 import com.codems.supportdesk.application.port.out.CurrentActorPort;
 import com.codems.supportdesk.application.port.out.PasswordPort;
@@ -28,8 +29,9 @@ public class ApplicationConfig {
     }
 
     @Bean
-    AuthUseCase authUseCase(UserRepositoryPort users, PasswordPort passwords, TokenPort tokens) {
-        return new AuthService(users, passwords, tokens);
+    AuthUseCase authUseCase(UserRepositoryPort users, PasswordPort passwords, TokenPort tokens,
+                            AuthenticationPort authentication) {
+        return new AuthService(users, passwords, tokens, authentication);
     }
 
     @Bean

@@ -17,7 +17,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
-@RequestMapping(path = ApplicationConstants.API_PREFIX + "/auth", version = ApplicationConstants.DEFAULT_API_VERSION)
+@RequestMapping(path = "/auth", version = ApplicationConstants.DEFAULT_API_VERSION)
 @SecurityRequirements
 public class AuthController {
 

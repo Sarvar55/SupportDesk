@@ -1,8 +1,8 @@
 package com.codems.supportdesk.application.service;
 
 import com.codems.supportdesk.application.exception.ConflictException;
-import com.codems.supportdesk.application.exception.UnauthorizedException;
 import com.codems.supportdesk.application.port.in.AuthUseCase;
+import com.codems.supportdesk.application.port.out.AuthenticationPort;
 import com.codems.supportdesk.application.port.out.PasswordPort;
 import com.codems.supportdesk.application.port.out.TokenPort;
 import com.codems.supportdesk.application.port.out.UserRepositoryPort;
@@ -19,6 +19,7 @@ public class AuthService implements AuthUseCase {
     private final UserRepositoryPort users;
     private final PasswordPort passwords;
     private final TokenPort tokens;
+    private final AuthenticationPort authentication;
 
     @Override
     @Transactional
@@ -35,10 +36,7 @@ public class AuthService implements AuthUseCase {
     @Override
     public AuthResult login(LoginCommand command) {
         String email = command.email().trim().toLowerCase(Locale.ROOT);
-        User user = users.findByEmail(email)
-                .filter(User::enabled)
-                .filter(found -> passwords.matches(command.password(), found.passwordHash()))
-                .orElseThrow(() -> new UnauthorizedException("Email or password is incorrect"));
+        User user = authentication.authenticate(email, command.password());
         return result(user);
     }
 
